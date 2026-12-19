@@ -39,21 +39,27 @@ const CORE = [
   "pyodide-lock.json",
 ];
 
-// micropip installs the formatter's wheels, so it is always vendored; the
+// micropip installs the formatter's wheels and packaging is the formatter's
+// one dependency that matplotlib shares, so both are always vendored; the
 // scientific set is the engine's allowlist (PYODIDE_PACKAGES in
 // src/schemas.ts) and comes only when asked for, by name or with --all.
-const DEFAULT_PACKAGES = ["micropip"];
-const ALL_PACKAGES = ["numpy", "scipy", "sympy", "matplotlib", "micropip"];
+const DEFAULT_PACKAGES = ["micropip", "packaging"];
+const ALL_PACKAGES = ["numpy", "scipy", "sympy", "matplotlib", ...DEFAULT_PACKAGES];
 
 // black is a PyPI package rather than part of the Pyodide distribution, so it
 // is resolved from PyPI and its dependency set is pinned here (black declares
-// exactly these at runtime). Vendoring them lets Format work offline; without
-// them the engine simply reports formatting as unavailable.
+// exactly these at runtime, plus packaging). Vendoring them lets Format work
+// offline; without them the engine simply reports formatting as unavailable.
+//
+// packaging is deliberately absent: it comes from the Pyodide distribution
+// (DEFAULT_PACKAGES above), the same copy matplotlib loads. A second, newer
+// copy from PyPI installed over one matplotlib had already imported left
+// black unable to import (packaging.specifiers from one version against
+// packaging.version from the other).
 const FORMATTER = [
   "black",
   "click",
   "mypy_extensions",
-  "packaging",
   "pathspec",
   "platformdirs",
 ];
