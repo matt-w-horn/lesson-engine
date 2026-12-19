@@ -1,11 +1,11 @@
 // Loads config, manifest, and lessons from /content (all data, never code),
 // and derives the hierarchy index that powers breadcrumbs and Back/Next.
-import yaml from "js-yaml";
+import { CORE_SCHEMA, load } from "js-yaml";
 
-// js-yaml v4's load() is safe (no code-executing tags), but pin the schema to
+// js-yaml's load() is safe (no code-executing tags), but pin the schema to
 // plain-data explicitly; every parse result is then zod-validated.
 export function parseYaml(text: string): unknown {
-  return yaml.load(text, { schema: yaml.CORE_SCHEMA });
+  return load(text, { schema: CORE_SCHEMA });
 }
 import {
   ConfigSchema,
