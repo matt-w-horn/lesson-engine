@@ -1,13 +1,13 @@
 // Vendors the Python runtime into public/pyodide/v<version>/ so the app never
 // fetches executable code from a third-party CDN while a learner is using it.
 //
-//   node scripts/vendor-pyodide.mjs                 core + formatter (~16 MB)
+//   node scripts/vendor-pyodide.mjs                 core + formatter (~14 MB)
 //   node scripts/vendor-pyodide.mjs numpy           core + numpy and its deps
 //   node scripts/vendor-pyodide.mjs --all           every allowlisted package
 //   node scripts/vendor-pyodide.mjs --core-only     interpreter only, no extras
 //
 // Only what the content actually imports needs vendoring, and the scientific
-// wheels are large (scipy alone is 45 MB), so the default stays small: the
+// wheels are large (scipy alone is 13 MB), so the default stays small: the
 // interpreter, plus the formatter. Add packages as your lessons need them.
 //
 // The core (interpreter, wasm, stdlib) is copied out of node_modules, so a
@@ -33,7 +33,7 @@ const releaseBase = `https://cdn.jsdelivr.net/pyodide/v${VERSION}/full/`;
 // aids and would double the payload, so they stay behind.
 const CORE = [
   "pyodide.mjs",
-  "pyodide.asm.js",
+  "pyodide.asm.mjs",
   "pyodide.asm.wasm",
   "python_stdlib.zip",
   "pyodide-lock.json",
