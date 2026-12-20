@@ -76,7 +76,10 @@ async function ensureBlack() {
         "the formatter is not installed — run `npm run vendor:pyodide`",
       );
     });
-  await pyodide.loadPackage("micropip");
+  // packaging is black's dependency too, but it is loaded from the Pyodide
+  // distribution rather than from the wheel manifest: matplotlib loads that
+  // same copy, and two versions in one interpreter break black's import.
+  await pyodide.loadPackage(["micropip", "packaging"]);
   const micropip = pyodide.pyimport("micropip");
   try {
     await micropip.install(

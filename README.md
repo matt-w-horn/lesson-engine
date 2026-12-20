@@ -36,7 +36,7 @@ npm run dev
 
 Open http://localhost:5173 and the starter path is on screen: Python
 fundamentals, taught through all five practice types. `npm install` vendors
-the Python runtime into the app (about 16 MB), and first run seeds your data
+the Python runtime into the app (about 14 MB), and first run seeds your data
 directory (`~/.lesson-engine`) from the repo's `examples/content/`. After that,
 nothing it needs comes off the network.
 
@@ -211,7 +211,7 @@ allowlisted one).
 
 Wheels come from the pinned Pyodide release and are verified against the
 sha256 in its lockfile. They stay out of the default install because they're
-large: numpy is 11 MB, scipy 45 MB. Vendored files are gitignored. Rebuild
+large: numpy is 3 MB, scipy 13 MB. Vendored files are gitignored. Rebuild
 them with `npm run vendor:pyodide` after a fresh clone.
 
 ## Configuration
