@@ -39,7 +39,7 @@
     "hono": "^4.13.21",
     "js-yaml": "^5.6.0",
     "katex": "^0.19.0",
-    "markdown-it": "^15.0.3",
+    "markdown-it": "^15.2.0",
     "mermaid": "^12.3.0",
     "preact": "^11.2.0",
     "pyodide": "^314.0.8",
